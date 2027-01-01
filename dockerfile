@@ -6,7 +6,7 @@ RUN npx parcel build --dist-dir dist --no-content-hash
 RUN cp -R ./src/ico ./dist/ico
 
 # ----
-FROM ghcr.io/a-h/templ:latest AS generate
+FROM ghcr.io/a-h/templ:v0.2.747 AS generate
 COPY  --chown=65532:65532 --from=frontend /code /code
 WORKDIR /code
 RUN ["templ", "generate"]
