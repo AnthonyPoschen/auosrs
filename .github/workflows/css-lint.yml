@@ -1,0 +1,29 @@
+name: CSS colour lint
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  css-lint:
+    name: CSS colour lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Public repository: don't run untrusted fork code on the self-hosted runner.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Lint CSS colours
+        # The house runner is a bare host. Copy the checkout into a container,
+        # because a bind mount would resolve on the Docker host.
+        run: |
+          cid=$(docker create -e HOME=/tmp/ci-home -w /src node:22.23.3-bookworm sh -ec '{ command -v make >/dev/null || { apt-get update && apt-get install -y --no-install-recommends make; }; } && npm --prefix tools/stylelint ci --ignore-scripts --no-audit --no-fund && make lint-style')
+          trap 'docker rm -f "$cid" >/dev/null' EXIT
+          docker cp "$GITHUB_WORKSPACE/." "$cid:/src"
+          docker start -a "$cid"
