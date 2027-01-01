@@ -1,0 +1,11 @@
+{
+  "name": "css-colour-lint",
+  "private": true,
+  "scripts": {
+    "lint": "cd ../.. && ./tools/stylelint/node_modules/.bin/stylelint --config stylelint.config.cjs \"**/*.css\""
+  },
+  "devDependencies": {
+    "stylelint": "16.23.1",
+    "stylelint-declaration-strict-value": "1.10.11"
+  }
+}
