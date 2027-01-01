@@ -11,7 +11,7 @@ permissions:
 jobs:
   css-lint:
     name: CSS colour lint
-    runs-on: house
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     # Public repository: don't run untrusted fork code on the self-hosted runner.
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
